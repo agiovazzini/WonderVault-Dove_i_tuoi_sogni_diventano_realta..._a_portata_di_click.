@@ -1,0 +1,226 @@
+/* ==========================================================================
+   WONDERVAULT - SCHEDE PRODOTTO CONDIVISE
+   Stesso design in home ("I Più Desiderati"), catalogo e risultati ricerca.
+   (Caricato dopo il foglio di pagina di home, catalogo e ricerca)
+   ========================================================================== */
+
+.catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 28px;
+    align-items: stretch;
+}
+
+.catalogo-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 20px 30px;
+    border-radius: 112px 112px 24px 24px;
+    background: linear-gradient(180deg, rgba(96, 77, 200, 0.58) 0%, rgba(58, 44, 154, 0.44) 46%, rgba(38, 28, 112, 0.52) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 24px 50px rgba(5, 3, 30, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    transition: transform 0.28s, border-color 0.28s, box-shadow 0.28s;
+}
+
+.catalogo-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(246, 196, 83, 0.5);
+    box-shadow: 0 32px 62px rgba(5, 3, 30, 0.58), 0 0 0 1px rgba(246, 196, 83, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Riquadro immagine ad arco */
+.catalogo-card-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 0.84;
+    margin-bottom: 32px;
+    border-radius: 86px 86px 18px 18px;
+    background:
+        radial-gradient(120% 95% at 50% 104%, rgba(120, 92, 232, 0.4), transparent 66%),
+        linear-gradient(180deg, #251c72 0%, #1c1558 100%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 12px 30px rgba(8, 5, 40, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.catalogo-card-art .img-catalogo {
+    display: block;
+    width: 88%;
+    height: 90%;
+    margin-bottom: 8px;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 22px rgba(8, 5, 40, 0.4));
+    transition: transform 0.3s;
+}
+
+.catalogo-card:hover .catalogo-card-art .img-catalogo {
+    transform: scale(1.04);
+}
+
+/* Badge rosa appoggiato sul bordo inferiore del riquadro immagine */
+.catalogo-badge {
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    transform: translateX(-50%);
+    padding: 5px 18px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffb3d4 0%, #ff8fbd 100%);
+    color: #3a1650;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(255, 143, 189, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.catalogo-categoria {
+    color: #f6c453;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.74rem;
+    font-weight: 700;
+    margin: 0 0 9px;
+    padding-left: 0.2em;
+}
+
+.catalogo-card h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.4em;
+    color: #ffffff;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.15rem, 1.4vw, 1.62rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 10px;
+    text-wrap: balance;
+}
+
+.catalogo-card .price {
+    color: #f6c453;
+    font-size: clamp(1.6rem, 2.1vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0.3px;
+    margin: 0 0 20px;
+    text-shadow: 0 0 22px rgba(246, 196, 83, 0.28);
+}
+
+.catalogo-add-form {
+    margin: 0;
+}
+
+.catalogo-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 36px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffe08a 0%, #f3b640 100%);
+    color: #2a1d5e;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 12px 26px rgba(243, 182, 64, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.catalogo-add-btn:hover {
+    background: linear-gradient(180deg, #ffe79e 0%, #f7c257 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(243, 182, 64, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.catalogo-add-btn:active {
+    transform: translateY(0);
+}
+
+.catalogo-add-btn span {
+    font-size: 0.85em;
+}
+
+/* Prodotto esaurito: bottone disattivato */
+.catalogo-add-btn:disabled,
+.catalogo-add-btn:disabled:hover,
+.catalogo-add-btn:disabled:active {
+    background: rgba(255, 255, 255, 0.10);
+    color: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+}
+
+/* Responsive griglia (identico su tutte le pagine) */
+@media (max-width: 1200px) {
+    .catalogo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px 22px;
+    }
+}
+
+@media (max-width: 860px) {
+    .catalogo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 20px;
+    }
+
+    .catalogo-card {
+        border-radius: 100px 100px 22px 22px;
+    }
+
+    .catalogo-card-art {
+        border-radius: 78px 78px 16px 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .catalogo-card {
+        padding: 16px 16px 26px;
+    }
+
+    .catalogo-grid {
+        max-width: 520px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .catalogo-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 350px;
+        gap: 26px;
+    }
+
+    .catalogo-card {
+        padding: 18px 18px 28px;
+        border-radius: 112px 112px 24px 24px;
+    }
+
+    .catalogo-card-art {
+        border-radius: 86px 86px 18px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .catalogo-card,
+    .catalogo-card-art .img-catalogo,
+    .catalogo-add-btn {
+        transition: none;
+    }
+}

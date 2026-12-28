@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" role="img" aria-label="Tazza Cambiacolore">
+  <defs>
+    <linearGradient id="mug" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0%" stop-color="#f3ade8"/>
+      <stop offset="55%" stop-color="#c694f3"/>
+      <stop offset="100%" stop-color="#8a68ef"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0a8e6"/>
+      <stop offset="100%" stop-color="#8f6cf0"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff1b8"/>
+      <stop offset="55%" stop-color="#f6c453"/>
+      <stop offset="100%" stop-color="#e09a2c"/>
+    </linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="sp" d="M0 -12 Q1.6 -1.6 12 0 Q1.6 1.6 0 12 Q-1.6 1.6 -12 0 Q-1.6 -1.6 0 -12 Z"/>
+  </defs>
+
+  <!-- Vapore -->
+  <path d="M124 62 Q114 50 126 40 Q136 31 128 18" fill="none" stroke="#dcd3ff" stroke-opacity="0.75" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M164 62 Q154 50 166 40 Q176 31 168 18" fill="none" stroke="#dcd3ff" stroke-opacity="0.75" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Manico -->
+  <path d="M200 112 Q248 106 248 146 Q248 184 198 178" fill="none" stroke="url(#handle)" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- Corpo tazza -->
+  <path d="M92 92 L101 198 Q103 214 120 214 L180 214 Q197 214 199 198 L208 92 Z" fill="url(#mug)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.6"/>
+  <path d="M111 106 L116 192" stroke="#ffffff" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Bordo superiore -->
+  <ellipse cx="150" cy="92" rx="58" ry="14" fill="#f4e0ff"/>
+  <ellipse cx="150" cy="93" rx="48" ry="9" fill="#b596f4"/>
+  <ellipse cx="150" cy="92" rx="58" ry="14" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.4"/>
+
+  <!-- Stella magica -->
+  <g filter="url(#glow)">
+    <use href="#sp" transform="translate(150 152) scale(1.65)" fill="url(#gold)"/>
+    <use href="#sp" transform="translate(176 126) scale(0.5)" fill="#ffffff" opacity="0.9"/>
+  </g>
+</svg>

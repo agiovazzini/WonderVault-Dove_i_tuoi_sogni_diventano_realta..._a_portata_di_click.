@@ -1,0 +1,38 @@
+<%--
+    Scheda prodotto condivisa (home, catalogo e risultati di ricerca).
+    Richiede che la pagina includente esponga la variabile EL "prodotto"
+    di tipo model.Prodotto e la taglib "c" (jakarta.tags.core).
+--%>
+<article class="catalogo-card">
+    <div class="catalogo-card-art">
+        <img src="${pageContext.request.contextPath}/${not empty prodotto.immagineUrl ? prodotto.immagineUrl : 'images/default.png'}"
+             onerror="this.onerror=null; this.src='${pageContext.request.contextPath}/images/default.png';"
+             alt="${prodotto.nome}"
+             class="img-catalogo"
+             loading="lazy">
+
+        <c:if test="${not empty prodotto.badge}">
+            <span class="catalogo-badge">${prodotto.badge}</span>
+        </c:if>
+    </div>
+
+    <p class="catalogo-categoria">${prodotto.categoria}</p>
+    <h3>${prodotto.nome}</h3>
+    <p class="price">${prodotto.prezzoFormattato} &#8364;</p>
+
+    <form action="${pageContext.request.contextPath}/AggiungiAlCarrello" method="POST" class="catalogo-add-form">
+        <input type="hidden" name="id" value="${prodotto.id}">
+        <c:choose>
+            <c:when test="${prodotto.quantitaMagazzino > 0}">
+                <button type="submit" class="catalogo-add-btn">
+                    <span aria-hidden="true">&#10022;</span> Aggiungi
+                </button>
+            </c:when>
+            <c:otherwise>
+                <button type="button" class="catalogo-add-btn" disabled>
+                    Esaurito
+                </button>
+            </c:otherwise>
+        </c:choose>
+    </form>
+</article>

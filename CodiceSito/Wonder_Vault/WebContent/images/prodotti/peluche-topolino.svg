@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" role="img" aria-label="Peluche Topolino Classico">
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a3180"/>
+      <stop offset="100%" stop-color="#221b57"/>
+    </linearGradient>
+    <linearGradient id="shorts" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff9cc6"/>
+      <stop offset="100%" stop-color="#e66aa4"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff1b8"/>
+      <stop offset="55%" stop-color="#f6c453"/>
+      <stop offset="100%" stop-color="#e09a2c"/>
+    </linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="sp" d="M0 -10 Q1.4 -1.4 10 0 Q1.4 1.4 0 10 Q-1.4 1.4 -10 0 Q-1.4 -1.4 0 -10 Z"/>
+  </defs>
+
+  <!-- Ombra -->
+  <ellipse cx="150" cy="236" rx="66" ry="7" fill="#0b0828" opacity="0.4"/>
+
+  <!-- Orecchie -->
+  <circle cx="94" cy="66" r="34" fill="url(#fur)"/>
+  <circle cx="206" cy="66" r="34" fill="url(#fur)"/>
+  <path d="M72 56 A26 26 0 0 1 88 42" fill="none" stroke="#8f84d9" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+  <path d="M212 42 A26 26 0 0 1 228 56" fill="none" stroke="#8f84d9" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Braccia -->
+  <path d="M104 160 Q76 170 80 194 Q86 210 112 198 Z" fill="url(#fur)"/>
+  <path d="M196 160 Q224 170 220 194 Q214 210 188 198 Z" fill="url(#fur)"/>
+
+  <!-- Corpo -->
+  <path d="M108 146 Q150 164 192 146 L200 206 Q200 226 182 226 L118 226 Q100 226 100 206 Z" fill="url(#fur)"/>
+
+  <!-- Pantaloncini -->
+  <path d="M105 186 Q150 202 195 186 L199 206 Q199 226 181 226 L119 226 Q101 226 101 206 Z" fill="url(#shorts)"/>
+  <circle cx="134" cy="208" r="4.4" fill="url(#gold)"/>
+  <circle cx="166" cy="208" r="4.4" fill="url(#gold)"/>
+  <path d="M150 196 L150 224" stroke="#b84b84" stroke-opacity="0.5" stroke-width="2.4"/>
+
+  <!-- Testa -->
+  <circle cx="150" cy="104" r="52" fill="url(#fur)"/>
+  <ellipse cx="150" cy="114" rx="37" ry="33" fill="#ffd9b8"/>
+  <ellipse cx="150" cy="128" rx="25" ry="18" fill="#fff1e3"/>
+  <ellipse cx="150" cy="117" rx="11" ry="8" fill="#2b2560"/>
+  <path d="M149 117 Q148 122 146 123" fill="none" stroke="#2b2560" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M127 132 Q150 153 173 132" fill="none" stroke="#2b2560" stroke-width="3.2" stroke-linecap="round"/>
+  <ellipse cx="131" cy="102" rx="5" ry="8" fill="#2b2560"/>
+  <ellipse cx="169" cy="102" rx="5" ry="8" fill="#2b2560"/>
+  <circle cx="132.6" cy="99" r="1.8" fill="#ffffff"/>
+  <circle cx="170.6" cy="99" r="1.8" fill="#ffffff"/>
+
+  <!-- Scintille -->
+  <g filter="url(#glow)">
+    <use href="#sp" transform="translate(230 128) scale(0.8)" fill="url(#gold)"/>
+    <use href="#sp" transform="translate(68 134) scale(0.5)" fill="#ffe6a3" opacity="0.9"/>
+  </g>
+</svg>

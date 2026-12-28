@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" role="img" aria-label="T-shirt Marvel Avengers">
+  <defs>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8f6ff5"/>
+      <stop offset="55%" stop-color="#6246d8"/>
+      <stop offset="100%" stop-color="#3d2ba3"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff1b8"/>
+      <stop offset="55%" stop-color="#f6c453"/>
+      <stop offset="100%" stop-color="#e09a2c"/>
+    </linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="sp" d="M0 -10 Q1.4 -1.4 10 0 Q1.4 1.4 0 10 Q-1.4 1.4 -10 0 Q-1.4 -1.4 0 -10 Z"/>
+  </defs>
+
+  <!-- Maniche -->
+  <path d="M112 58 L84 76 L54 114 L82 140 L100 122 Z" fill="#6a4de0" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M188 58 L216 76 L246 114 L218 140 L200 122 Z" fill="#4c36b8" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M58 116 L82 136 M242 116 L218 136" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Corpo -->
+  <path d="M112 58 L188 58 L200 122 L200 214 Q150 224 100 214 L100 122 Z" fill="url(#shirt)" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M100 204 Q150 214 200 204" fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="2.4"/>
+
+  <!-- Scollo -->
+  <path d="M124 58 Q150 84 176 58 Z" fill="#241a6e"/>
+  <path d="M124 58 Q150 86 176 58" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2.4"/>
+
+  <!-- Emblema dorato -->
+  <g filter="url(#glow)">
+    <circle cx="150" cy="136" r="31" fill="rgba(246,196,83,0.12)" stroke="url(#gold)" stroke-width="4"/>
+    <path d="M135 155 L150 115 L165 155 M140.5 143 H159.5" fill="none" stroke="url(#gold)" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Scintille -->
+  <g filter="url(#glow)">
+    <use href="#sp" transform="translate(208 182) scale(0.75)" fill="url(#gold)"/>
+    <use href="#sp" transform="translate(88 178) scale(0.5)" fill="#ffe6a3" opacity="0.9"/>
+    <circle cx="220" cy="62" r="2.6" fill="#ffe6a3"/>
+    <circle cx="78" cy="70" r="2" fill="#ffffff" opacity="0.8"/>
+  </g>
+</svg>
