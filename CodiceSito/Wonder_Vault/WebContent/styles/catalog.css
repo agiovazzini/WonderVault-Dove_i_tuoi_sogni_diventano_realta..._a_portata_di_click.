@@ -49,7 +49,7 @@ body.catalog-page {
 }
 
 /* --------------------------------------------------------------------------
-<<<<<<< HEAD
+ 
    NAVBAR DEL CATALOGO: nessuna sovrascrittura.
    Eredita gli stessi stili definiti in theme.css (condivisi con tutte le
    altre pagine), garantendo dimensioni e proporzioni identiche.
@@ -1232,7 +1232,7 @@ body.catalog-page {
         font-size: 0.86rem;
     }
 
->>>>>>> refs/remotes/origin/main
+ 
     .filter-menu {
         min-width: 190px;
     }

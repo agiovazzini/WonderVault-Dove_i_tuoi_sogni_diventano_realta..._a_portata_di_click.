@@ -752,7 +752,7 @@ textarea.form-control {
     transform: translateY(-1px);
 }
 
-<<<<<<< HEAD
+ 
 /* Limite massimo raggiunto: il "+" non è più cliccabile */
 .btn-quantita-modifica.btn-quantita-disabled,
 .btn-quantita-modifica.btn-quantita-disabled:hover {
@@ -4698,7 +4698,7 @@ body.admin-richiesta .admin-container {
 @media (prefers-reduced-motion: reduce) {
     .cart-item-card-horizontal,
     .product-card-home,
->>>>>>> refs/remotes/origin/main
+ 
     .admin-card,
     .btn-hero,
     .btn-submit,

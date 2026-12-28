@@ -35,7 +35,7 @@
 
     <div class="nav-actions">
         <a href="${pageContext.request.contextPath}/carrello" class="nav-cart-pill" aria-label="Vai al carrello">
-<<<<<<< HEAD
+ 
             Carrello <span class="cart-dot">·</span> <span class="cart-count">${not empty sessionScope.carrello ? sessionScope.carrello.size : 0}</span>
         </a>
 
@@ -55,7 +55,7 @@
                 <a href="${pageContext.request.contextPath}/area-personale" class="nav-account-btn">👤 Profilo</a>
 
                 <c:if test="${sessionScope.ruolo eq 'admin' || sessionScope.ruolo eq 'ADMIN' || sessionScope.utenteLoggato.ruolo eq 'admin' || sessionScope.utenteLoggato.ruolo eq 'ADMIN'}">
->>>>>>> refs/remotes/origin/main
+ 
                     <a href="${pageContext.request.contextPath}/admin/dashboard" class="btn-nav-admin">🛠️ Admin</a>
                 </c:if>
             </c:when>

@@ -17,7 +17,7 @@
     <jsp:include page="/WEB-INF/view/header.jsp" />
 
     <main class="carrello-premium-container checkout-main-box">
-<<<<<<< HEAD
+ 
         <h2 class="titolo-premium checkout-titolo">Dettagli di Spedizione e Pagamento</h2>
 
         <c:if test="${not empty erroreCheckout}">
@@ -165,4 +165,4 @@
 
 </body>
 </html>
->>>>>>> refs/remotes/origin/main
+ 

@@ -1,5 +1,5 @@
 -- ============================================================
-<<<<<<< HEAD
+ 
 --  WONDERVAULT - Database MySQL (schema normalizzato per SDD 3.4 / ODD v1.0)
 --  E-commerce ufficiale di prodotti di collezionismo
 --  Mantiene le tabelle richieste_su_misura e carrello_salvato
@@ -446,4 +446,4 @@ SELECT * FROM ordini;
 SELECT * FROM dettaglio_ordini;
 SELECT * FROM richieste_su_misura;
 SELECT * FROM carrello_salvato;
->>>>>>> refs/remotes/origin/main
+ 

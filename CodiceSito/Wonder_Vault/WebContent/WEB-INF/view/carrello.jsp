@@ -22,7 +22,7 @@
         
         <c:choose>
             <%-- SCENARIO A: Il carrello è vuoto o non ci sono elementi --%>
-<<<<<<< HEAD
+ 
             <c:when test="${empty sessionScope.carrello || sessionScope.carrello.size == 0}">
                 <div class="vuoto-premium-box">
                     <div class="vuoto-art">🛒</div>
@@ -249,4 +249,4 @@
 
 </body>
 </html>
->>>>>>> refs/remotes/origin/main
+ 

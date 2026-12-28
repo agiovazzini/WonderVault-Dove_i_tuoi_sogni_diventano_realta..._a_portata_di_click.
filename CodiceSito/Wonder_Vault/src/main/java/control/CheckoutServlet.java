@@ -1,6 +1,5 @@
 package control;
 
-<<<<<<< HEAD
 import it.unisa.wondervault.bean.Carrello;
 import it.unisa.wondervault.bean.Cliente;
 import it.unisa.wondervault.bean.DatiCheckout;
@@ -11,10 +10,10 @@ import it.unisa.wondervault.bean.Utente;
 import it.unisa.wondervault.bean.Ruolo;
 import it.unisa.wondervault.catalogo.GestioneCatalogo;
 import it.unisa.wondervault.catalogo.GestioneCatalogoImpl;
-import it.unisa.wondervault.ordini.GestioneCarrello;
-import it.unisa.wondervault.ordini.GestioneCarrelloImpl;
 import it.unisa.wondervault.inventario.GestioneInventario;
 import it.unisa.wondervault.inventario.GestioneInventarioImpl;
+import it.unisa.wondervault.ordini.GestioneCarrello;
+import it.unisa.wondervault.ordini.GestioneCarrelloImpl;
 import it.unisa.wondervault.ordini.GestioneOrdini;
 import it.unisa.wondervault.ordini.GestioneOrdiniImpl;
 import it.unisa.wondervault.esterni.Pagamento_Boundary;
@@ -168,75 +167,3 @@ public class CheckoutServlet extends HttpServlet {
         }
     }
 }
-=======
-import java.io.IOException;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
-
-import dao.OrdineDAO;
-import model.Carrello;
-import model.Utente;
-import model.ItemCarrello; 
-
-@WebServlet("/checkout")
-public class CheckoutServlet extends HttpServlet {
-    private static final long serialVersionUID = 1L;
-
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-	    	HttpSession session = request.getSession(false);
-	    	Utente utenteLoggato = (session != null) ? (Utente) session.getAttribute("utenteLoggato") : null;
-	    	Carrello carrello = (session != null) ? (Carrello) session.getAttribute("carrello") : null;
-	
-	    	if (session == null || session.getAttribute("sessionToken") == null || utenteLoggato == null) {
-	    	    request.setAttribute("erroreLogin", "Devi effettuare l'accesso o registrarti per completare l'acquisto!");
-	    	    request.getRequestDispatcher("/WEB-INF/view/login.jsp").forward(request, response);
-	    	    return;
-	    	}
-
-        if (carrello == null || carrello.getItems().isEmpty()) {
-            response.sendRedirect(request.getContextPath() + "/carrello");
-            return;
-        }
-
-        request.getRequestDispatcher("/WEB-INF/view/checkout.jsp").forward(request, response);
-    }
-
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-	    	HttpSession session = request.getSession(false);
-	    	Utente utenteLoggato = (session != null) ? (Utente) session.getAttribute("utenteLoggato") : null;
-	    	Carrello carrello = (session != null) ? (Carrello) session.getAttribute("carrello") : null;
-	
-	    	if (session == null || session.getAttribute("sessionToken") == null || utenteLoggato == null || carrello == null || carrello.getItems().isEmpty()) {
-	    	    response.sendRedirect(request.getContextPath() + "/home");
-	    	    return;
-	    	}
-
-        String indirizzo = request.getParameter("indirizzo");
-        String citta = request.getParameter("citta");
-        String cap = request.getParameter("cap");
-        String metodoPagamento = request.getParameter("metodoPagamento");
-
-        double totaleEuro = 0;
-       
-        for (ItemCarrello item : carrello.getItems()) {
-            totaleEuro += (item.getProdotto().getPrezzo() * item.getQuantita());
-        }
-
-        OrdineDAO ordineDao = new OrdineDAO();
-        boolean esito = ordineDao.salvaOrdine(utenteLoggato.getId(), totaleEuro, indirizzo, citta, cap, metodoPagamento, carrello);
-
-        if (esito) {
-            session.removeAttribute("carrello");
-            request.setAttribute("messaggioSuccesso", "Grazie del tuo acquisto! Il tuo ordine è stato ricevuto con successo.");
-            request.getRequestDispatcher("/WEB-INF/view/confermaOrdine.jsp").forward(request, response);
-        } else {
-            request.setAttribute("erroreCheckout", "Si è verificato un problema durante l'elaborazione dell'ordine. Riprova.");
-            request.getRequestDispatcher("/WEB-INF/view/checkout.jsp").forward(request, response);
-        }
-    }
-}
->>>>>>> refs/remotes/origin/main

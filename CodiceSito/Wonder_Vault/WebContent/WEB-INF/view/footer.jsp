@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<<<<<<< HEAD
+ 
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <footer>
     <div class="footer-container">
@@ -90,4 +90,4 @@
     
     <script src="${pageContext.request.contextPath}/scripts/mantieniScroll.js"></script>	
 </footer>
->>>>>>> refs/remotes/origin/main
+ 

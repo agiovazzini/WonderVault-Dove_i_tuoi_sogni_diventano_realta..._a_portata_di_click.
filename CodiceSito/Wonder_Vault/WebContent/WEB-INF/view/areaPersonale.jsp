@@ -33,7 +33,7 @@
 
         <h3 class="titolo-premium storico-ordini-title">Il tuo Storico Acquisti</h3>
 
-<<<<<<< HEAD
+ 
         <c:if test="${empty ordini}">
             <div class="vuoto-premium-box ordine-vuoto-container">
                 <p class="ordine-vuoto-testo">Non hai ancora effettuato ordini su WonderVault.</p>
@@ -245,7 +245,7 @@
                                             </c:otherwise>
                                         </c:choose>
                                     </span>
->>>>>>> refs/remotes/origin/main
+ 
                                 </div>
                             </div>
 
