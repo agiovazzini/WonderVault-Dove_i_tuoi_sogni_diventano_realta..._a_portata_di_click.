@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" role="img" aria-label="Ciondolo Castello Incantato">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff1b8"/>
+      <stop offset="55%" stop-color="#f6c453"/>
+      <stop offset="100%" stop-color="#e09a2c"/>
+    </linearGradient>
+    <linearGradient id="gem" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#ffb3da"/>
+      <stop offset="55%" stop-color="#d99bee"/>
+      <stop offset="100%" stop-color="#9579f2"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="34%" cy="28%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="sp" d="M0 -10 Q1.4 -1.4 10 0 Q1.4 1.4 0 10 Q-1.4 1.4 -10 0 Q-1.4 -1.4 0 -10 Z"/>
+  </defs>
+
+  <!-- Catena di perline -->
+  <path d="M76 24 Q90 74 150 88 Q210 74 224 24" fill="none" stroke="#efe9ff" stroke-width="5.4" stroke-linecap="round" stroke-dasharray="0.1 13.5"/>
+  <circle cx="76" cy="24" r="4" fill="url(#gold)"/>
+  <circle cx="224" cy="24" r="4" fill="url(#gold)"/>
+
+  <!-- Anellino del ciondolo -->
+  <circle cx="150" cy="90" r="8" fill="none" stroke="url(#gold)" stroke-width="4.5"/>
+
+  <!-- Ciondolo -->
+  <circle cx="150" cy="158" r="56" fill="url(#gold)"/>
+  <circle cx="150" cy="158" r="48" fill="url(#gem)"/>
+  <circle cx="150" cy="158" r="48" fill="url(#shine)"/>
+  <circle cx="150" cy="158" r="48" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Castello bianco -->
+  <g fill="#ffffff">
+    <rect x="131" y="158" width="38" height="28" rx="2"/>
+    <rect x="145" y="134" width="10" height="26" rx="1"/>
+    <path d="M143 136 L150 122 L157 136 Z"/>
+    <rect x="130" y="144" width="9" height="16" rx="1"/>
+    <path d="M129 146 L134.5 135 L140 146 Z"/>
+    <rect x="161" y="144" width="9" height="16" rx="1"/>
+    <path d="M160 146 L165.5 135 L171 146 Z"/>
+  </g>
+  <path d="M150 124 L150 118" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M144 186 L144 178 Q144 172 150 172 Q156 172 156 178 L156 186 Z" fill="#b077e8" opacity="0.85"/>
+
+  <!-- Scintille -->
+  <g filter="url(#glow)">
+    <use href="#sp" transform="translate(222 138) scale(0.85)" fill="url(#gold)"/>
+    <use href="#sp" transform="translate(80 118) scale(0.55)" fill="#ffe6a3" opacity="0.9"/>
+    <use href="#sp" transform="translate(214 196) scale(0.48)" fill="#ffffff" opacity="0.8"/>
+  </g>
+</svg>
