@@ -465,7 +465,7 @@ body.catalog-page {
    -------------------------------------------------------------------------- */
 .catalog-page .navbar {
     width: calc(100% - 56px);
-    max-width: 1900px;
+    max-width: 1400px;
     margin: 22px auto 0;
     padding: 10px 16px 10px 34px;
     gap: 22px;
