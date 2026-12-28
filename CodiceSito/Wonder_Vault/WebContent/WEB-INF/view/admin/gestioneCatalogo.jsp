@@ -65,7 +65,11 @@
                 <input type="number" step="0.01" name="prezzo" value="${prodottoSelezionato.prezzo}" required class="admin-form-input">
 
                 <label class="admin-form-label">Quantità Magazzino:</label>
+<<<<<<< HEAD
                 <input type="number" name="quantita" value="${prodottoSelezionato.quantitaMagazzino}" min="0" step="1" required class="admin-form-input">
+=======
+                <input type="number" name="quantita" value="${prodottoSelezionato.quantitaMagazzino}" required class="admin-form-input">
+>>>>>>> refs/remotes/origin/main
 
                 <label class="admin-form-label">Immagine del Prodotto:</label>
                 <c:if test="${not empty prodottoSelezionato.immagineUrl}">
