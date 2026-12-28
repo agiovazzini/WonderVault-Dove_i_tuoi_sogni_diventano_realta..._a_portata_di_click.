@@ -60,55 +60,6 @@ body.home-page {
 }
 
 /* --------------------------------------------------------------------------
-   NAVBAR "A PILLOLA" DELLA HOME (overrides su style.css)
-   -------------------------------------------------------------------------- */
-.home-page .navbar {
-    width: calc(100% - 56px);
-    max-width: 1400px;
-    margin: 22px auto 0;
-    padding: 10px 16px 10px 34px;
-    gap: 22px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.20);
-    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.035), 0 18px 45px rgba(5, 3, 30, 0.45);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-}
-
-.home-page .nav-logo a {
-    font-size: 1.62rem;
-    letter-spacing: 0.3px;
-    color: #f6c453;
-    text-shadow: 0 0 22px rgba(246, 196, 83, 0.35);
-}
-
-.home-page .nav-links {
-    gap: 30px;
-}
-
-.home-page .search-container form {
-    background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(255, 255, 255, 0.14);
-    padding: 2px 12px 2px 6px;
-}
-
-.home-page .search-container input {
-    width: 190px;
-}
-
-.home-page .nav-cart-pill {
-    border-color: rgba(255, 255, 255, 0.25);
-    padding: 10px 22px;
-}
-
-.home-page .nav-login-btn,
-.home-page .nav-account-btn {
-    padding: 11px 30px;
-    box-shadow: 0 0 26px rgba(246, 196, 83, 0.45);
-}
-
-/* --------------------------------------------------------------------------
    HERO: testo a sinistra, castello a destra
    -------------------------------------------------------------------------- */
 .home-page .hero {
@@ -403,34 +354,6 @@ body.home-page {
 /* --------------------------------------------------------------------------
    RESPONSIVE HOME
    -------------------------------------------------------------------------- */
-@media (min-width: 769px) and (max-width: 1280px) {
-    .home-page .navbar {
-        padding: 10px 14px 10px 24px;
-        gap: 12px;
-    }
-
-    .home-page .nav-links {
-        gap: 16px;
-    }
-
-    .home-page .search-container input {
-        width: 150px;
-    }
-
-    .home-page .nav-welcome-user {
-        display: none;
-    }
-
-    .home-page .nav-cart-pill {
-        padding: 8px 14px;
-    }
-
-    .home-page .nav-login-btn,
-    .home-page .nav-account-btn {
-        padding: 9px 18px;
-    }
-}
-
 @media (max-width: 1100px) {
     .home-page .hero {
         grid-template-columns: 1fr;
@@ -464,33 +387,6 @@ body.home-page {
 @media (max-width: 768px) {
     .home-sky {
         padding-bottom: 34px;
-    }
-
-    .home-page .navbar {
-        width: calc(100% - 24px);
-        margin-top: 12px;
-        padding: 12px 16px;
-        gap: 12px;
-        border-radius: 26px;
-    }
-
-    .home-page .navbar .nav-links {
-        top: calc(100% + 8px);
-        border-radius: 18px;
-        gap: 16px;
-    }
-
-    .home-page .search-container input {
-        width: 100%;
-    }
-
-    .home-page .nav-cart-pill {
-        padding: 8px 16px;
-    }
-
-    .home-page .nav-login-btn,
-    .home-page .nav-account-btn {
-        padding: 8px 20px;
     }
 
     .home-page .hero {
@@ -536,50 +432,4 @@ body.home-page {
     }
 }
 
-@media (min-width: 769px) and (max-width: 900px) {
-    .home-page .navbar {
-        padding: 10px 12px;
-        gap: 8px;
-    }
 
-    .home-page .nav-logo a {
-        font-size: 1.15rem;
-    }
-
-    .home-page .nav-links {
-        gap: 8px;
-        font-size: 0.85em;
-    }
-
-    .home-page .search-container form {
-        padding: 2px 8px 2px 4px;
-    }
-
-    .home-page .search-container input {
-        width: 100px;
-        font-size: 0.85em;
-    }
-
-    .home-page .search-container .search-icon-btn {
-        padding: 4px 4px;
-    }
-
-    .home-page .nav-actions {
-        gap: 6px;
-    }
-
-    .home-page .nav-cart-pill {
-        padding: 8px 10px;
-        font-size: 0.84em;
-    }
-
-    .home-page .nav-login-btn,
-    .home-page .nav-account-btn {
-        padding: 8px 12px;
-        font-size: 0.84em;
-    }
-
-    .home-page .navbar a.btn-nav-admin {
-        font-size: 0.82em;
-    }
-}

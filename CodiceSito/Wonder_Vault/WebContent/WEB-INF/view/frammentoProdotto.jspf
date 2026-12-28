@@ -1,29 +1,27 @@
 <%--
     Scheda prodotto condivisa (home, catalogo e risultati di ricerca).
     Richiede che la pagina includente esponga la variabile EL "prodotto"
-    di tipo model.Prodotto e la taglib "c" (jakarta.tags.core).
+    di tipo it.unisa.wondervault.bean.Prodotto e la taglib "c" (jakarta.tags.core).
 --%>
 <article class="catalogo-card">
     <div class="catalogo-card-art">
-        <img src="${pageContext.request.contextPath}/${not empty prodotto.immagineUrl ? prodotto.immagineUrl : 'images/default.png'}"
+        <img src="${pageContext.request.contextPath}/${not empty prodotto.immaginePrincipaleUrl ? prodotto.immaginePrincipaleUrl : 'images/default.png'}"
              onerror="this.onerror=null; this.src='${pageContext.request.contextPath}/images/default.png';"
-             alt="${prodotto.nome}"
+             alt="${prodotto.titolo}"
              class="img-catalogo"
              loading="lazy">
-
-        <c:if test="${not empty prodotto.badge}">
-            <span class="catalogo-badge">${prodotto.badge}</span>
-        </c:if>
     </div>
 
-    <p class="catalogo-categoria">${prodotto.categoria}</p>
-    <h3>${prodotto.nome}</h3>
-    <p class="price">${prodotto.prezzoFormattato} &#8364;</p>
+    <c:if test="${not empty prodotto.categoria}">
+        <p class="catalogo-categoria">${prodotto.categoria.nome}</p>
+    </c:if>
+    <h3>${prodotto.titolo}</h3>
+    <p class="price">${prodotto.prezzo} &#8364;</p>
 
     <form action="${pageContext.request.contextPath}/AggiungiAlCarrello" method="POST" class="catalogo-add-form">
         <input type="hidden" name="id" value="${prodotto.id}">
         <c:choose>
-            <c:when test="${prodotto.quantitaMagazzino > 0}">
+            <c:when test="${prodotto.quantitaDisponibile > 0}">
                 <button type="submit" class="catalogo-add-btn">
                     <span aria-hidden="true">&#10022;</span> Aggiungi
                 </button>

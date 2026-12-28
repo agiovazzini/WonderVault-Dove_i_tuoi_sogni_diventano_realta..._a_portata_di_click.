@@ -1,4 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -20,7 +22,14 @@
             <div class="vuoto-art ordine-successo-icon">✨</div>
             <h3>Acquisto Completato!</h3>
             <p>${messaggioSuccesso}</p>
-            <p class="conferma-ordine-sottotesto">Riceverai a breve un'email con i dettagli per tracciare la spedizione del tuo prodotto Disney.</p>
+            <c:if test="${not empty ordine}">
+                <p class="conferma-ordine-sottotesto">Numero ordine: <strong>#${ordine.numero}</strong> | Totale: <strong><fmt:formatNumber value="${ordine.totale}" pattern="#,##0.00" /> €</strong> | Stato: <strong>${ordine.stato}</strong></p>
+                <p class="conferma-ordine-sottotesto">Pagamento: ${ordine.pagamento.idTransazione} (${ordine.pagamento.metodo})</p>
+                <c:if test="${not empty ordine.spedizione.trackingNumber}">
+                    <p class="conferma-ordine-sottotesto">Tracking: ${ordine.spedizione.trackingNumber}</p>
+                </c:if>
+            </c:if>
+            <p class="conferma-ordine-sottotesto">Riceverai a breve un'email con i dettagli per tracciare la spedizione.</p>
             <a href="${pageContext.request.contextPath}/catalogo" class="btn-hero btn-conferma-shopping">Continua lo Shopping</a>
         </div>
     </main>

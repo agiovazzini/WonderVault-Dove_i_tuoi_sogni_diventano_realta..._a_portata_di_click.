@@ -1,7 +1,13 @@
 package control;
 
-import java.io.IOException;
-import java.util.List;
+import it.unisa.wondervault.bean.Carrello;
+import it.unisa.wondervault.ordini.GestioneCarrello;
+import it.unisa.wondervault.ordini.GestioneCarrelloImpl;
+import it.unisa.wondervault.catalogo.GestioneCatalogo;
+import it.unisa.wondervault.catalogo.GestioneCatalogoImpl;
+import it.unisa.wondervault.inventario.GestioneInventario;
+import it.unisa.wondervault.inventario.GestioneInventarioImpl;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -9,34 +15,42 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import dao.CarrelloDAO;
-import model.Carrello;
+import java.io.IOException;
+import java.math.BigDecimal;
 
-@WebServlet("/carrello") // Mappa l'URL pulito chiamato dall'header
+@WebServlet("/carrello")
 public class CarrelloServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        // Riallinea il carrello al magazzino corrente prima di mostrarlo
+    private final GestioneCarrello carrelloSvc;
+
+    public CarrelloServlet() {
+        GestioneCatalogo catalogo = new GestioneCatalogoImpl();
+        GestioneInventario inventario = new GestioneInventarioImpl();
+        this.carrelloSvc = new GestioneCarrelloImpl(catalogo, inventario);
+    }
+
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
         HttpSession session = request.getSession();
         Carrello carrello = (Carrello) session.getAttribute("carrello");
-        if (carrello != null && !carrello.getItems().isEmpty()) {
-            List<String> avvisi = new CarrelloDAO().sincronizzaCarrello(carrello);
-            if (!avvisi.isEmpty()) {
-                String nuovoAvviso = String.join(" ", avvisi);
-                Object precedente = session.getAttribute("erroreCarrello");
-                if (precedente != null && !precedente.toString().trim().isEmpty()) {
-                    nuovoAvviso = precedente.toString() + " " + nuovoAvviso;
-                }
-                session.setAttribute("erroreCarrello", nuovoAvviso);
-            }
+        if (carrello == null) {
+            carrello = new Carrello();
+            session.setAttribute("carrello", carrello);
         }
 
-        // Inoltra la richiesta alla vista del carrello protetta sotto WEB-INF
+        request.setAttribute("carrello", carrello);
+        request.setAttribute("subtotale", carrelloSvc.calcolaSubtotale(carrello));
+        request.setAttribute("sconto", carrelloSvc.calcolaSconto(carrello));
+        request.setAttribute("spedizione", carrelloSvc.calcolaSpedizione(carrello));
+        request.setAttribute("totale", carrelloSvc.calcolaTotale(carrello));
+        request.setAttribute("quantitaTotale", carrello.size());
+
         request.getRequestDispatcher("/WEB-INF/view/carrello.jsp").forward(request, response);
     }
 
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
         doGet(request, response);
     }
 }

@@ -35,7 +35,7 @@
 
     <div class="nav-actions">
         <a href="${pageContext.request.contextPath}/carrello" class="nav-cart-pill" aria-label="Vai al carrello">
-            Carrello <span class="cart-dot">·</span> <span class="cart-count">${not empty sessionScope.carrello ? sessionScope.carrello.quantitaTotale : 0}</span>
+            Carrello <span class="cart-dot">·</span> <span class="cart-count">${not empty sessionScope.carrello ? sessionScope.carrello.size : 0}</span>
         </a>
 
         <c:choose>
@@ -43,7 +43,7 @@
                 <span class="nav-welcome-user">Ciao, ${sessionScope.utenteLoggato.nome}!</span>
                 <a href="${pageContext.request.contextPath}/area-personale" class="nav-account-btn">👤 Profilo</a>
 
-                <c:if test="${sessionScope.ruolo eq 'admin' || sessionScope.ruolo eq 'ADMIN' || sessionScope.utenteLoggato.ruolo eq 'admin' || sessionScope.utenteLoggato.ruolo eq 'ADMIN'}">
+                <c:if test="${sessionScope.ruolo eq 'AMMINISTRATORE' or sessionScope.ruoloString eq 'amministratore'}">
                     <a href="${pageContext.request.contextPath}/admin/dashboard" class="btn-nav-admin">🛠️ Admin</a>
                 </c:if>
             </c:when>

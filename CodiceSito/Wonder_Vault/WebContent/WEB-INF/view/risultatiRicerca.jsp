@@ -18,11 +18,11 @@
     <jsp:include page="/WEB-INF/view/header.jsp" />
 
     <main class="section-home">
-        <h2 class="section-title">Risultati per: "<c:out value="${chiaveCercata}" />"</h2>
+        <h2 class="section-title">Risultati per: "<c:out value="${queryRicerca}" />"</h2>
 
         <c:choose>
             <%-- Scenario A: Nessun elemento trovato nel DB --%>
-            <c:when test="${empty prodottiCercati}">
+            <c:when test="${empty risultatiRicerca}">
                 <div class="ricerca-vuota-box">
                     <p class="ricerca-vuota-messaggio">
                         Spiacenti, nessun prodotto Disney corrisponde ai criteri cercati.
@@ -34,7 +34,7 @@
             <%-- Scenario B: Ci sono dei prodotti da mostrare --%>
             <c:otherwise>
                 <div class="catalogo-grid">
-                    <c:forEach var="prodotto" items="${prodottiCercati}">
+                    <c:forEach var="prodotto" items="${risultatiRicerca}">
                         <%@ include file="/WEB-INF/view/frammentoProdotto.jspf" %>
                     </c:forEach>
                 </div>

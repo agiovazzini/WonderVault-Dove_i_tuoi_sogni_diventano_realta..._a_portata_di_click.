@@ -49,64 +49,10 @@ body.catalog-page {
 }
 
 /* --------------------------------------------------------------------------
-   NAVBAR "A PILLOLA" DEL CATALOGO (overrides su style.css)
+   NAVBAR DEL CATALOGO: nessuna sovrascrittura.
+   Eredita gli stessi stili definiti in theme.css (condivisi con tutte le
+   altre pagine), garantendo dimensioni e proporzioni identiche.
    -------------------------------------------------------------------------- */
-.catalog-page .navbar {
-    width: calc(100% - 56px);
-    max-width: 1900px;
-    margin: 22px auto 0;
-    padding: 10px 16px 10px 34px;
-    gap: 22px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.20);
-    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.035), 0 18px 45px rgba(5, 3, 30, 0.45);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-}
-
-.catalog-page .nav-logo a {
-    font-size: clamp(1.5rem, 1.15vw + 0.7rem, 2.15rem);
-    letter-spacing: 0.3px;
-    color: #f6c453;
-    text-shadow: 0 0 22px rgba(246, 196, 83, 0.35);
-}
-
-.catalog-page .nav-links {
-    gap: clamp(24px, 1.8vw, 38px);
-}
-
-.catalog-page .nav-links a {
-    font-size: clamp(0.95rem, 0.5vw + 0.7rem, 1.28rem);
-}
-
-.catalog-page .search-container form {
-    background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(255, 255, 255, 0.14);
-    padding: 2px 12px 2px 6px;
-}
-
-.catalog-page .search-container input {
-    width: clamp(190px, 15vw, 330px);
-    font-size: clamp(0.92rem, 0.25vw + 0.78rem, 1.08rem);
-}
-
-.catalog-page .nav-cart-pill {
-    border-color: rgba(255, 255, 255, 0.25);
-    padding: clamp(10px, 0.5vw, 12px) clamp(20px, 1.4vw, 30px);
-    font-size: clamp(0.92rem, 0.25vw + 0.78rem, 1.08rem);
-}
-
-.catalog-page .nav-login-btn,
-.catalog-page .nav-account-btn {
-    padding: clamp(11px, 0.5vw, 13px) clamp(28px, 1.9vw, 40px);
-    font-size: clamp(0.95rem, 0.25vw + 0.8rem, 1.1rem);
-    box-shadow: 0 0 26px rgba(246, 196, 83, 0.45);
-}
-
-.catalog-page .nav-welcome-user {
-    font-size: clamp(0.9rem, 0.2vw + 0.8rem, 1.02rem);
-}
 
 /* --------------------------------------------------------------------------
    CONTENITORE PRINCIPALE + TITOLO
@@ -453,83 +399,6 @@ body.catalog-page {
    RESPONSIVE CATALOGO
    -------------------------------------------------------------------------- */
 
-/* Navbar compatta 769-1280px */
-@media (min-width: 769px) and (max-width: 1280px) {
-    .catalog-page .navbar {
-        padding: 10px 14px 10px 24px;
-        gap: 12px;
-    }
-
-    .catalog-page .nav-links {
-        gap: 16px;
-    }
-
-    .catalog-page .search-container input {
-        width: 150px;
-    }
-
-    .catalog-page .nav-welcome-user {
-        display: none;
-    }
-
-    .catalog-page .nav-cart-pill {
-        padding: 8px 14px;
-    }
-
-    .catalog-page .nav-login-btn,
-    .catalog-page .nav-account-btn {
-        padding: 9px 18px;
-    }
-}
-
-@media (min-width: 769px) and (max-width: 900px) {
-    .catalog-page .navbar {
-        padding: 10px 12px;
-        gap: 8px;
-    }
-
-    .catalog-page .nav-logo a {
-        font-size: 1.15rem;
-    }
-
-    .catalog-page .nav-links {
-        gap: 8px;
-        font-size: 0.85em;
-    }
-
-    .catalog-page .search-container form {
-        padding: 2px 8px 2px 4px;
-    }
-
-    .catalog-page .search-container input {
-        width: 100px;
-        font-size: 0.85em;
-    }
-
-    .catalog-page .search-container .search-icon-btn {
-        padding: 4px 4px;
-    }
-
-    .catalog-page .nav-actions {
-        gap: 6px;
-    }
-
-    .catalog-page .nav-cart-pill {
-        padding: 8px 10px;
-        font-size: 0.84em;
-    }
-
-    .catalog-page .nav-login-btn,
-    .catalog-page .nav-account-btn {
-        padding: 8px 12px;
-        font-size: 0.84em;
-    }
-
-    .catalog-page .navbar a.btn-nav-admin {
-        font-size: 0.82em;
-    }
-}
-
 @media (max-width: 960px) {
     .catalogo-trail {
         display: none;
@@ -546,33 +415,6 @@ body.catalog-page {
 
 /* Mobile (stessi aggiustamenti navbar della home) */
 @media (max-width: 768px) {
-    .catalog-page .navbar {
-        width: calc(100% - 24px);
-        margin-top: 12px;
-        padding: 12px 16px;
-        gap: 12px;
-        border-radius: 26px;
-    }
-
-    .catalog-page .navbar .nav-links {
-        top: calc(100% + 8px);
-        border-radius: 18px;
-        gap: 16px;
-    }
-
-    .catalog-page .search-container input {
-        width: 100%;
-    }
-
-    .catalog-page .nav-cart-pill {
-        padding: 8px 16px;
-    }
-
-    .catalog-page .nav-login-btn,
-    .catalog-page .nav-account-btn {
-        padding: 8px 20px;
-    }
-
     .catalog-page .catalogo-main {
         padding: 30px 5vw 10px;
     }
@@ -617,12 +459,6 @@ body.catalog-page {
 
 /* Smartphone: 1 colonna (griglia/card in product-cards.css) */
 @media (max-width: 560px) {
-    .catalog-page .btn-filtro,
-    .filter-dropdown summary {
-        padding: 9px 17px;
-        font-size: 0.86rem;
-    }
-
     .filter-menu {
         min-width: 190px;
     }
