@@ -17,26 +17,20 @@
 
     <main class="admin-container">
         <h1 class="admin-title">Pannello di Controllo Amministratore</h1>
-        <p class="admin-subtitle">Benvenuto nel back-office di WonderVault. Scegli una delle sezioni per gestire l'e-commerce Disney:</p>
+        <p class="admin-subtitle">Benvenuto nel back-office di WonderVault. Scegli una delle sezioni per gestire l'e-commerce:</p>
 
         <div class="admin-dashboard-grid">
             
             <div class="admin-card">
                 <h3 class="admin-card-title">📦 Gestione Catalogo</h3>
-                <p class="admin-card-text">Inserisci nuovi prodotti Disney, modifica i dettagli degli articoli esistenti o cancella quelli fuori produzione.</p>
+                <p class="admin-card-text">Inserisci nuovi prodotti, modifica i dettagli degli articoli esistenti o disattivali.</p>
                 <a href="${pageContext.request.contextPath}/admin/catalogo" class="btn-admin-action">Gestisci Prodotti</a>
             </div>
 
             <div class="admin-card">
                 <h3 class="admin-card-title">📜 Monitoraggio Ordini</h3>
-                <p class="admin-card-text">Visualizza l'elenco globale delle vendite effettuate. Filtra per intervallo di date o per singolo cliente.</p>
-                <a href="${pageContext.request.contextPath}/admin/ordini" class="btn-admin-action">Vedi Ordini Totali</a>
-            </div>
-
-            <div class="admin-card">
-                <h3 class="admin-card-title">📐 Preventivi Su Misura</h3>
-                <p class="admin-card-text">Controlla le richieste di creazioni personalizzate (peluche, statue, gadget) inviate dai clienti WonderVault.</p>
-                <a href="${pageContext.request.contextPath}/admin/richieste" class="btn-admin-action">Gestisci Richieste</a>
+                <p class="admin-card-text">Visualizza l'elenco degli ordini in lavorazione e spediscili con tracking number.</p>
+                <a href="${pageContext.request.contextPath}/admin/ordini" class="btn-admin-action">Vedi Ordini</a>
             </div>
 
         </div>

@@ -20,67 +20,63 @@
         
         <div class="admin-form-panel">
             
-            <c:if test="${not empty sessionScope.messaggioSuccesso}">
+            <c:if test="${not empty sessionScope.messaggioCarrello}">
                 <div class="admin-alert-success">
-                    ✔ ${sessionScope.messaggioSuccesso}
+                    ✔ ${sessionScope.messaggioCarrello}
                 </div>
-                <%-- Pulizia del messaggio dalla sessione dopo averlo mostrato --%>
-                <c:remove var="messaggioSuccesso" scope="session" />
+                <c:remove var="messaggioCarrello" scope="session" />
+            </c:if>
+            <c:if test="${not empty sessionScope.erroreCarrello}">
+                <div class="admin-alert-error">
+                    ✖ ${sessionScope.erroreCarrello}
+                </div>
+                <c:remove var="erroreCarrello" scope="session" />
             </c:if>
 
             <h3 class="admin-panel-title">
                 <c:choose>
-                    <c:when test="${not empty prodottoSelezionato}">✏️ Modifica Prodotto ID #${prodottoSelezionato.id}</c:when>
+                    <c:when test="${not empty prodottoSelezionato}">✏️ Modifica Prodotto #${prodottoSelezionato.sku}</c:when>
                     <c:otherwise>➕ Aggiungi Nuovo Prodotto</c:otherwise>
                 </c:choose>
             </h3>
             
             <form action="${pageContext.request.contextPath}/admin/catalogo" method="POST" enctype="multipart/form-data" class="admin-form">
-                <input type="hidden" name="id" value="${prodottoSelezionato.id}">
+                <input type="hidden" name="azione" value="${not empty prodottoSelezionato ? 'modifica' : 'crea'}">
+                <input type="hidden" name="sku" value="${prodottoSelezionato.sku}">
                 
-                <label class="admin-form-label">Nome Prodotto:</label>
-                <input type="text" name="nome" value="${prodottoSelezionato.nome}" required class="admin-form-input">
+                <label class="admin-form-label">SKU:</label>
+                <input type="text" name="sku" value="${prodottoSelezionato.sku}" required class="admin-form-input" ${not empty prodottoSelezionato ? 'readonly' : ''}>
                 
-                <label class="admin-form-label">Categoria:</label>
-                <select name="categoria" class="admin-form-input">
-                    <option value="Abbigliamento" ${prodottoSelezionato.categoria == 'Abbigliamento' ? 'selected' : ''}>Abbigliamento</option>
-                    <option value="Collezionismo" ${prodottoSelezionato.categoria == 'Collezionismo' ? 'selected' : ''}>Collezionismo</option>
-                    <option value="Accessori" ${prodottoSelezionato.categoria == 'Accessori' ? 'selected' : ''}>Accessori</option>
-                    <option value="Peluche" ${prodottoSelezionato.categoria == 'Peluche' ? 'selected' : ''}>Peluche</option>
-                </select>
-
-                <label class="admin-form-label">Franchise:</label>
-                <input type="text" name="franchise" list="franchise-list" value="${empty prodottoSelezionato.franchise ? 'Disney' : prodottoSelezionato.franchise}" required class="admin-form-input">
-                <datalist id="franchise-list">
-                    <option value="Disney"></option>
-                    <option value="Marvel"></option>
-                    <option value="Star Wars"></option>
-                    <option value="Pixar"></option>
-                </datalist>
-
-                <label class="admin-form-label">Badge (facoltativo):</label>
-                <input type="text" name="badge" value="${prodottoSelezionato.badge}" placeholder="es. Novità, Esclusiva, Edizione limitata" maxlength="50" class="admin-form-input">
-
+                <label class="admin-form-label">Titolo:</label>
+                <input type="text" name="titolo" value="${prodottoSelezionato.titolo}" required class="admin-form-input">
+                
+                <label class="admin-form-label">Descrizione:</label>
+                <textarea name="descrizione" rows="4" required class="admin-form-input">${prodottoSelezionato.descrizione}</textarea>
+                
                 <label class="admin-form-label">Prezzo (€):</label>
                 <input type="number" step="0.01" name="prezzo" value="${prodottoSelezionato.prezzo}" required class="admin-form-input">
-
-                <label class="admin-form-label">Quantità Magazzino:</label>
- 
-                <input type="number" name="quantita" value="${prodottoSelezionato.quantitaMagazzino}" min="0" step="1" required class="admin-form-input">
-=======
-                <input type="number" name="quantita" value="${prodottoSelezionato.quantitaMagazzino}" required class="admin-form-input">
- 
-
-                <label class="admin-form-label">Immagine del Prodotto:</label>
-                <c:if test="${not empty prodottoSelezionato.immagineUrl}">
-                    <span class="admin-form-hint">Immagine attuale: ${prodottoSelezionato.immagineUrl}</span>
-                    <input type="hidden" name="vecchiaImmagine" value="${prodottoSelezionato.immagineUrl}">
-                </c:if>
-                <input type="file" name="immagine" accept="image/*" class="admin-form-input" ${empty prodottoSelezionato ? 'required' : ''}>
-
-                <label class="admin-form-label">Descrizione:</label>
-                <textarea name="descrizione" rows="4" required class="admin-form-input">${prodottoSelezionato.description}</textarea>
-
+                
+                <label class="admin-form-label">Categoria:</label>
+                <select name="idCategoria" class="admin-form-input">
+                    <c:forEach var="cat" items="${categorie}">
+                        <option value="${cat.id}" ${prodottoSelezionato.categoria != null && prodottoSelezionato.categoria.id == cat.id ? 'selected' : ''}>${cat.nome}</option>
+                    </c:forEach>
+                </select>
+                
+                <label class="admin-form-label">Franchise:</label>
+                <select name="idFranchise" class="admin-form-input">
+                    <option value="">Nessuna</option>
+                    <c:forEach var="fr" items="${franchise}">
+                        <option value="${fr.id}" ${prodottoSelezionato.franchise != null && prodottoSelezionato.franchise.id == fr.id ? 'selected' : ''}>${fr.nome}</option>
+                    </c:forEach>
+                </select>
+                
+                <label class="admin-form-label">Quantità Iniziale Magazzino:</label>
+                <input type="number" name="quantitaIniziale" value="${prodottoSelezionato.giacenza.quantitaDisp}" min="0" step="1" required class="admin-form-input">
+                
+                <label class="admin-form-label">URL Immagine Principale:</label>
+                <input type="text" name="immagineUrl" value="${prodottoSelezionato.immaginePrincipaleUrl}" required class="admin-form-input">
+                
                 <button type="submit" class="btn-admin-submit">
                     Salva Prodotto
                 </button>
@@ -91,41 +87,54 @@
         </div>
 
         <div class="admin-table-panel">
-            <h3 class="admin-panel-title">📦 Lista Prodotti Disney in Catalogo</h3>
+            <h3 class="admin-panel-title">📦 Lista Prodotti in Catalogo</h3>
             
             <table class="admin-table">
                 <thead>
                     <tr>
-                        <th>ID</th>
-                        <th>Nome</th>
+                        <th>SKU</th>
+                        <th>Titolo</th>
                         <th>Categoria</th>
                         <th>Franchise</th>
-                        <th>Prezzo</th>
-                        <th class="text-center">Qta</th>
+                        <th class="text-right">Prezzo</th>
+                        <th class="text-center">Giacenza</th>
+                        <th class="text-center">Stato</th>
                         <th class="text-center">Azioni</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <c:forEach var="prod" items="${prodotti}">
+                    <c:forEach var="p" items="${prodotti}">
                         <tr>
-                            <td>#${prod.id}</td>
-                            <td class="td-name">${prod.nome}</td>
-                            <td class="td-muted">${prod.categoria}</td>
-                            <td class="td-muted">${prod.franchise}</td>
-                            <td class="td-price">${prod.prezzoFormattato} €</td>
-                            <td class="text-center ${prod.quantitaMagazzino <= 2 ? 'qta-low' : 'qta-ok'}">
-                                ${prod.quantitaMagazzino}
+                            <td class="text-bold">${p.sku}</td>
+                            <td class="text-bold">${p.titolo}</td>
+                            <td>${p.categoria.nome}</td>
+                            <td>${p.franchise.nome}</td>
+                            <td class="text-right">${p.prezzo} €</td>
+                            <td class="text-center">${p.giacenza.quantitaDisp}</td>
+                            <td class="text-center">
+                                <span class="admin-status-badge ${p.attivo ? 'badge-success' : 'badge-danger'}">
+                                    ${p.attivo ? 'Attivo' : 'Disattivato'}
+                                </span>
                             </td>
-                            <td class="admin-table-actions">
-                                <a href="${pageContext.request.contextPath}/admin/catalogo?idModifica=${prod.id}" class="btn-admin-edit">Modifica</a>
-                                <a href="${pageContext.request.contextPath}/admin/catalogo?action=delete&id=${prod.id}" class="btn-admin-delete">Elimina</a>
+                            <td class="text-center">
+                                <c:if test="${p.attivo}">
+                                    <a href="${pageContext.request.contextPath}/admin/catalogo?azione=disattiva&sku=${p.sku}" class="btn-admin-delete" onclick="return confirm('Disattivare questo prodotto?')">Disattiva</a>
+                                </c:if>
+                                <c:if test="${not p.attivo}">
+                                    <span class="admin-status-badge badge-warning">Già disattivo</span>
+                                </c:if>
+                                <a href="${pageContext.request.contextPath}/admin/catalogo?azione=modifica&sku=${p.sku}" class="btn-admin-edit">Modifica</a>
                             </td>
                         </tr>
                     </c:forEach>
+                    <c:if test="${empty prodotti}">
+                        <tr>
+                            <td colspan="8" class="admin-table-empty">Nessun prodotto in catalogo.</td>
+                        </tr>
+                    </c:if>
                 </tbody>
             </table>
         </div>
-        
     </main>
 
     <jsp:include page="/WEB-INF/view/footer.jsp" />

@@ -45,7 +45,7 @@ public class AdminCatalogoServlet extends HttpServlet {
         try {
             if ("modifica".equals(azione) && sku != null) {
                 Prodotto p = catalogo.cercaPerSku(sku);
-                request.setAttribute("prodottoModifica", p);
+                request.setAttribute("prodottoSelezionato", p);
             } else if ("disattiva".equals(azione) && sku != null) {
                 catalogo.disattivaProdotto(sku);
                 session.setAttribute("messaggioCarrello", "Prodotto disattivato.");

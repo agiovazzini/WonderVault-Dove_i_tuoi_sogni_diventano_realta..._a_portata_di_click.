@@ -72,4 +72,10 @@ public class Ordine implements Serializable {
     public String riepilogo() {
         return dataOrdine + " - €" + totale + " - " + stato;
     }
+
+    /** Data ordine formattata per la visualizzazione (dd/MM/yyyy HH:mm). */
+    public String getDataOrdineFormatted() {
+        if (dataOrdine == null) return "";
+        return java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(dataOrdine);
+    }
 }
