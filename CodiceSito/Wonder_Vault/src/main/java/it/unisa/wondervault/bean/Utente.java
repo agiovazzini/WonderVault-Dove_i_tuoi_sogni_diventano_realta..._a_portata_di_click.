@@ -3,7 +3,7 @@ package it.unisa.wondervault.bean;
 import java.io.Serializable;
 
 /**
- * Utente astratta. La gerarchia Utente -> Cliente / GestoreMagazzino / Amministratore
+ * Utente astratta. La gerarchia Utente -> Cliente / Amministratore
  * è mappata su un'unica tabella con colonna ruolo (SDD 3.4).
  */
 public abstract class Utente implements Serializable {

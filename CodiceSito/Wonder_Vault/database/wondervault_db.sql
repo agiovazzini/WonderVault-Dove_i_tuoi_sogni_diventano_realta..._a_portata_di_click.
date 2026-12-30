@@ -12,7 +12,7 @@ USE wondervault_db;
 
 -- ------------------------------------------------------------------
 -- 2. UTENTE (id, nome, cognome, email, password_hash, ruolo)
---  Ruolo ∈ {CLIENTE, GESTORE_MAGAZZINO, AMMINISTRATORE}
+--  Ruolo ∈ {CLIENTE, AMMINISTRATORE}
 --  password_hash: solo hash bcrypt, mai password in chiaro
 -- ------------------------------------------------------------------
 CREATE TABLE UTENTE (
@@ -21,7 +21,7 @@ CREATE TABLE UTENTE (
     cognome         VARCHAR(50)   NOT NULL,
     email           VARCHAR(100)  UNIQUE NOT NULL,
     password_hash   VARCHAR(255)  NOT NULL,
-    ruolo           ENUM('CLIENTE','GESTORE_MAGAZZINO','AMMINISTRATORE') NOT NULL DEFAULT 'CLIENTE',
+    ruolo           ENUM('CLIENTE','AMMINISTRATORE') NOT NULL DEFAULT 'CLIENTE',
     data_registrazione DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -184,7 +184,6 @@ INSERT INTO FRANCHISE (nome) VALUES
 INSERT INTO UTENTE (nome, cognome, email, password_hash, ruolo) VALUES
 ('Mario',  'Rossi',  'mario.rossi@example.com',  '$2a$10$LobhM1GVkTDs3hZITcAfcAUaosv0N6hPfsnGdpbZqHv1GCKWvbXdw', 'CLIENTE'),
 ('Anna',   'Verdi',  'anna.verdi@example.com',   '$2a$10$LobhM1GVkTDs3hZITcAfcAUaosv0N6hPfsnGdpbZqHv1GCKWvbXdw', 'CLIENTE'),
-('Gestore','Magazzino','magazzino@wondervault.it','$2a$10$Gg4lixzQZGfU6KIsjYnbVwCi7vjpaIRIFWXuZBasmTSsJbzJ1PNf0', 'GESTORE_MAGAZZINO'),
 ('Admin',  'Wonder', 'admin@wondervault.it',   '$2a$10$CDIFS/X3KuWxi3zcMZPpNQavI9fr6iaww6G1Nw7UniiLGVxzBwoPY', 'AMMINISTRATORE');
 
 -- Indirizzo di Mario Rossi a Salerno (per checkout UC-9) e indirizzo di Anna Verdi

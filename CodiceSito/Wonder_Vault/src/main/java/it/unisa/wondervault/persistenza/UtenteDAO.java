@@ -2,7 +2,6 @@ package it.unisa.wondervault.persistenza;
 
 import it.unisa.wondervault.bean.Amministratore;
 import it.unisa.wondervault.bean.Cliente;
-import it.unisa.wondervault.bean.GestoreMagazzino;
 import it.unisa.wondervault.bean.Utente;
 import it.unisa.wondervault.bean.Ruolo;
 import it.unisa.wondervault.web.DataSourceProvider;
@@ -94,10 +93,9 @@ public class UtenteDAO {
         String passwordHash = rs.getString("password_hash");
         Ruolo ruolo = Ruolo.valueOf(rs.getString("ruolo"));
         switch (ruolo) {
-            case CLIENTE:      return new Cliente(id, nome, cognome, email, passwordHash);
-            case GESTORE_MAGAZZINO: return new GestoreMagazzino(id, nome, cognome, email, passwordHash);
+            case CLIENTE:        return new Cliente(id, nome, cognome, email, passwordHash);
             case AMMINISTRATORE: return new Amministratore(id, nome, cognome, email, passwordHash);
-            default:           return new Utente(id, nome, cognome, email, passwordHash, ruolo) {};
+            default:             return new Utente(id, nome, cognome, email, passwordHash, ruolo) {};
         }
     }
 }

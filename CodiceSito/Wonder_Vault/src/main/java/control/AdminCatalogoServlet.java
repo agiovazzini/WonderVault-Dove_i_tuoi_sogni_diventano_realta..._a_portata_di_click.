@@ -34,7 +34,7 @@ public class AdminCatalogoServlet extends HttpServlet {
             throws ServletException, IOException {
         HttpSession session = request.getSession(false);
         Utente utente = (session != null) ? (Utente) session.getAttribute("utenteLoggato") : null;
-        if (utente == null || (utente.getRuolo() != Ruolo.AMMINISTRATORE && utente.getRuolo() != Ruolo.GESTORE_MAGAZZINO)) {
+        if (utente == null || utente.getRuolo() != Ruolo.AMMINISTRATORE) {
             response.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }

@@ -140,9 +140,6 @@ public class GestioneUtentiImpl implements GestioneUtenti {
         if (ruolo == Ruolo.CLIENTE) {
             return isPubblica(risorsa) || isAreaCliente(risorsa);
         }
-        if (ruolo == Ruolo.GESTORE_MAGAZZINO) {
-            return isPubblica(risorsa) || isAreaGestore(risorsa);
-        }
         return false;
     }
 
@@ -159,12 +156,5 @@ public class GestioneUtentiImpl implements GestioneUtenti {
         return r.equals("/checkout") || r.equals("/area-personale")
             || r.startsWith("/area-personale") || r.startsWith("/AreaPersonaleServlet")
             || r.startsWith("/ApplicaCodiceSconto");
-    }
-
-    private boolean isAreaGestore(String r) {
-        return r.startsWith("/admin/") || r.equals("/admin/dashboard")
-            || r.equals("/admin/catalogo") || r.equals("/admin/ordini")
-            || r.startsWith("/AggiornaQuantita") // gestore può aggiornare scorte
-            || r.startsWith("/admin/monitoraggio");
     }
 }
