@@ -1,21 +1,28 @@
 <%--
-    Scheda prodotto condivisa (home, catalogo e risultati di ricerca).
+    Scheda prodotto condivisa (home, catalogo, risultati di ricerca e dettaglio).
     Richiede che la pagina includente esponga la variabile EL "prodotto"
     di tipo it.unisa.wondervault.bean.Prodotto e la taglib "c" (jakarta.tags.core).
 --%>
 <article class="catalogo-card">
-    <div class="catalogo-card-art">
-        <img src="${pageContext.request.contextPath}/${not empty prodotto.immaginePrincipaleUrl ? prodotto.immaginePrincipaleUrl : 'images/default.png'}"
-             onerror="this.onerror=null; this.src='${pageContext.request.contextPath}/images/default.png';"
-             alt="${prodotto.titolo}"
-             class="img-catalogo"
-             loading="lazy">
-    </div>
+    <a href="${pageContext.request.contextPath}/prodotto?id=${prodotto.id}" class="catalogo-card-link">
+        <div class="catalogo-card-art">
+            <img src="${pageContext.request.contextPath}/${not empty prodotto.immaginePrincipaleUrl ? prodotto.immaginePrincipaleUrl : 'images/default.png'}"
+                 onerror="this.onerror=null; this.src='${pageContext.request.contextPath}/images/default.png';"
+                 alt="${prodotto.titolo}"
+                 class="img-catalogo"
+                 loading="lazy">
 
-    <c:if test="${not empty prodotto.categoria}">
-        <p class="catalogo-categoria">${prodotto.categoria.nome}</p>
-    </c:if>
-    <h3>${prodotto.titolo}</h3>
+            <c:if test="${not empty prodotto.categoria}">
+                <span class="catalogo-badge">${prodotto.categoria.nome}</span>
+            </c:if>
+        </div>
+
+        <c:if test="${not empty prodotto.categoria}">
+            <p class="catalogo-categoria">${prodotto.categoria.nome}</p>
+        </c:if>
+        <h3>${prodotto.titolo}</h3>
+    </a>
+
     <p class="price">${prodotto.prezzo} &#8364;</p>
 
     <form action="${pageContext.request.contextPath}/AggiungiAlCarrello" method="POST" class="catalogo-add-form">

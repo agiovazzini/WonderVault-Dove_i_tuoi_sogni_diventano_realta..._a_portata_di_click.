@@ -82,6 +82,7 @@ public class SecurityFilter implements Filter {
 
     private boolean isPubblica(String path) {
         return path.equals("/home") || path.equals("/catalogo")
+            || path.equals("/prodotto")
             || path.equals("/CercaProdottiServlet") || path.equals("/login")
             || path.equals("/registrazione") || path.equals("/logout")
             || path.startsWith("/catalogo") || path.startsWith("/AggiungiAlCarrello")

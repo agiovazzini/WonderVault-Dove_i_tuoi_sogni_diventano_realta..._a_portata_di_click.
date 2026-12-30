@@ -33,6 +33,26 @@
     box-shadow: 0 32px 62px rgba(5, 3, 30, 0.58), 0 0 0 1px rgba(246, 196, 83, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
+/* L'intera area immagine/titolo apre la pagina di dettaglio del prodotto */
+.catalogo-card-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.catalogo-card-link:focus-visible {
+    outline: 2px solid #f6c453;
+    outline-offset: 6px;
+    border-radius: 86px 86px 18px 18px;
+}
+
+.catalogo-card-link:hover h3 {
+    color: #ffe6a3;
+}
+
 /* Riquadro immagine ad arco */
 .catalogo-card-art {
     position: relative;

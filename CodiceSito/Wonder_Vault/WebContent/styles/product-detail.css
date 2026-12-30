@@ -1,0 +1,598 @@
+/* ==========================================================================
+   WONDERVAULT - PAGINA DI DETTAGLIO PRODOTTO
+   Tema notturno magico: blu/viola profondo, oro, vetro e stelle.
+   (Caricato solo da dettaglioProdotto.jsp, dopo style.css)
+   ========================================================================== */
+
+body.product-detail-page {
+    background-color: #120e3d;
+    color: #f3f0ff;
+}
+
+/* --------------------------------------------------------------------------
+   CIELO STELLATO
+   -------------------------------------------------------------------------- */
+.detail-sky {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 86px;
+    background:
+        radial-gradient(700px 420px at 50% 104%, rgba(156, 82, 224, 0.38), transparent 70%),
+        radial-gradient(1050px 620px at 50% 6%, rgba(104, 78, 216, 0.52), transparent 62%),
+        radial-gradient(900px 560px at 92% 62%, rgba(78, 56, 182, 0.36), transparent 64%),
+        radial-gradient(820px 520px at 4% 76%, rgba(120, 66, 190, 0.3), transparent 64%),
+        radial-gradient(ellipse at 50% 0%, #2a2174 0%, #1b1558 42%, #120e3f 100%);
+}
+
+.detail-sky::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1.6px 1.6px at 24px 34px, #ffffff, transparent),
+        radial-gradient(1.2px 1.2px at 132px 88px, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1px 1px at 210px 26px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1.4px 1.4px at 66px 122px, rgba(255, 230, 160, 0.8), transparent),
+        radial-gradient(1px 1px at 180px 150px, rgba(255, 255, 255, 0.55), transparent),
+        radial-gradient(1.8px 1.8px at 238px 118px, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1.3px 1.3px at 300px 60px, rgba(255, 230, 160, 0.7), transparent),
+        radial-gradient(1px 1px at 350px 140px, rgba(255, 255, 255, 0.6), transparent);
+    background-size: 380px 190px;
+    opacity: 0.8;
+}
+
+.detail-sky > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   CONTENITORE PRINCIPALE + BREADCRUMB
+   -------------------------------------------------------------------------- */
+.detail-main {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 34px 5vw 20px;
+    min-height: 70vh;
+}
+
+.detail-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+    color: #b9b3e0;
+    font-size: 0.9rem;
+}
+
+.detail-breadcrumb a {
+    color: #cfcaf0;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.detail-breadcrumb a:hover {
+    color: #f6c453;
+}
+
+.detail-breadcrumb span[aria-hidden="true"] {
+    color: #f6c453;
+    font-size: 0.7em;
+    opacity: 0.85;
+}
+
+.detail-breadcrumb-current {
+    color: #ffffff;
+    font-weight: 600;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   SCHEDA PRODOTTO (vetro, due colonne)
+   -------------------------------------------------------------------------- */
+.detail-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(28px, 4vw, 60px);
+    align-items: center;
+    padding: clamp(24px, 3vw, 46px);
+    border-radius: 36px;
+    background: linear-gradient(160deg, rgba(96, 77, 200, 0.4) 0%, rgba(58, 44, 154, 0.32) 52%, rgba(38, 28, 112, 0.42) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 30px 70px rgba(5, 3, 30, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+/* Galleria */
+.detail-gallery {
+    min-width: 0;
+}
+
+.detail-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 0.92;
+    border-radius: 160px 160px 26px 26px;
+    background:
+        radial-gradient(120% 95% at 50% 104%, rgba(120, 92, 232, 0.42), transparent 66%),
+        linear-gradient(180deg, #251c72 0%, #1c1558 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 14px 36px rgba(8, 5, 40, 0.5), 0 24px 50px rgba(5, 3, 30, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 26px;
+}
+
+.detail-img {
+    display: block;
+    width: 86%;
+    height: 86%;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 28px rgba(8, 5, 40, 0.45));
+    transition: transform 0.35s;
+}
+
+.detail-art:hover .detail-img {
+    transform: scale(1.035);
+}
+
+.detail-badge {
+    bottom: -14px;
+    font-size: 0.88rem;
+    padding: 6px 22px;
+}
+
+.detail-thumbs {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0 0;
+    padding: 0;
+}
+
+.detail-thumb {
+    width: 68px;
+    height: 68px;
+    padding: 6px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(20, 14, 68, 0.65);
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.detail-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.detail-thumb:hover {
+    transform: translateY(-2px);
+    border-color: rgba(246, 196, 83, 0.65);
+}
+
+.detail-thumb.active {
+    border-color: #f6c453;
+    box-shadow: 0 0 0 2px rgba(246, 196, 83, 0.22), 0 8px 18px rgba(5, 3, 30, 0.35);
+}
+
+/* Informazioni */
+.detail-info {
+    min-width: 0;
+}
+
+.detail-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.detail-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e9e5ff;
+    text-decoration: none;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.detail-chip:hover {
+    transform: translateY(-1px);
+    border-color: rgba(246, 196, 83, 0.6);
+    color: #f6c453;
+}
+
+.detail-chip-cat {
+    border-color: transparent;
+    background: linear-gradient(180deg, #ffb3d4 0%, #ff8fbd 100%);
+    color: #3a1650;
+    box-shadow: 0 6px 16px rgba(255, 143, 189, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.detail-chip-cat:hover {
+    color: #3a1650;
+    border-color: transparent;
+    background: linear-gradient(180deg, #ffc2dd 0%, #ff9fc8 100%);
+}
+
+.detail-title {
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.12;
+    text-wrap: balance;
+    text-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
+}
+
+.detail-sku {
+    margin: 0 0 18px;
+    color: #9f98cf;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.detail-sku span {
+    color: #e6e1ff;
+    letter-spacing: 0.08em;
+}
+
+.detail-price {
+    margin: 0 0 22px;
+    color: #f6c453;
+    font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: 0.3px;
+    text-shadow: 0 0 26px rgba(246, 196, 83, 0.3);
+}
+
+.detail-description {
+    margin: 0 0 24px;
+    color: #d7d2f5;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 60ch;
+    white-space: pre-line;
+}
+
+.detail-stock {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.045);
+    color: #e6e1ff;
+    font-size: 0.95rem;
+}
+
+.detail-stock strong {
+    color: #ffffff;
+}
+
+.stock-dot {
+    width: 9px;
+    height: 9px;
+    flex: 0 0 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.stock-dot-ok {
+    background: #7fe3a0;
+    box-shadow: 0 0 12px rgba(127, 227, 160, 0.75);
+}
+
+.stock-dot-low {
+    background: #ffb86b;
+    box-shadow: 0 0 12px rgba(255, 184, 107, 0.75);
+}
+
+.stock-dot-out {
+    background: #ff7a90;
+    box-shadow: 0 0 12px rgba(255, 122, 144, 0.75);
+}
+
+/* Aggiunta al carrello */
+.detail-add-form {
+    margin: 0 0 22px;
+}
+
+.detail-qty-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #b9b3e0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.detail-qty-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.detail-qty-input {
+    width: 86px;
+    padding: 14px 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(10, 6, 45, 0.45);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.detail-qty-input:focus {
+    border-color: #f6c453;
+    box-shadow: 0 0 0 3px rgba(246, 196, 83, 0.18);
+}
+
+.detail-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 38px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffe08a 0%, #f3b640 100%);
+    color: #2a1d5e;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1.02rem;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(243, 182, 64, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.detail-add-btn:hover {
+    background: linear-gradient(180deg, #ffe79e 0%, #f7c257 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(243, 182, 64, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    color: #2a1d5e;
+}
+
+.detail-add-btn:active {
+    transform: translateY(0);
+}
+
+.detail-add-btn span {
+    font-size: 0.85em;
+}
+
+.detail-add-btn:disabled,
+.detail-add-btn:disabled:hover,
+.detail-add-btn:disabled:active {
+    background: rgba(255, 255, 255, 0.10);
+    color: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+}
+
+.detail-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    color: #cfcaf0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.detail-back-link:hover {
+    color: #f6c453;
+    transform: translateX(-3px);
+}
+
+/* Dettagli aggiuntivi */
+.detail-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    margin: 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.detail-meta dt {
+    margin-bottom: 4px;
+    color: #f6c453;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.detail-meta dd {
+    margin: 0;
+    color: #e9e5ff;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   PRODOTTI CORRELATI
+   -------------------------------------------------------------------------- */
+.detail-related {
+    margin-top: 72px;
+}
+
+.detail-related-title {
+    margin: 0 0 42px;
+    text-align: center;
+    color: #ffffff;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+    font-weight: 700;
+}
+
+.detail-related-title::after {
+    content: "\2726";
+    display: block;
+    margin-top: 13px;
+    color: #f6c453;
+    font-size: 0.55em;
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER IN TONO NOTTURNO
+   -------------------------------------------------------------------------- */
+.product-detail-page footer {
+    background-color: #0b0828;
+    color: #b9b3e0;
+}
+
+.product-detail-page .footer-col h4 {
+    color: #f6c453;
+}
+
+.product-detail-page .footer-col ul li a {
+    color: #b9b3e0;
+}
+
+.product-detail-page .footer-col ul li a:hover {
+    color: #ffffff;
+}
+
+.product-detail-page .footer-divider {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.product-detail-page .payment-badges {
+    color: #f3f0ff;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+    .detail-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 34px;
+    }
+
+    .detail-gallery {
+        max-width: 520px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .detail-art {
+        border-radius: 130px 130px 24px 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .detail-main {
+        padding: 26px 5vw 10px;
+    }
+
+    .detail-breadcrumb {
+        margin-bottom: 20px;
+        font-size: 0.84rem;
+    }
+
+    .detail-card {
+        padding: 22px 20px 26px;
+        border-radius: 28px;
+    }
+
+    .detail-art {
+        border-radius: 110px 110px 20px 20px;
+        padding: 18px;
+    }
+
+    .detail-add-btn {
+        padding: 14px 28px;
+        font-size: 0.98rem;
+    }
+
+    .detail-related {
+        margin-top: 54px;
+    }
+
+    .detail-related-title {
+        margin-bottom: 34px;
+    }
+}
+
+@media (max-width: 560px) {
+    .detail-meta {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .detail-qty-box {
+        align-items: stretch;
+    }
+
+    .detail-qty-input {
+        width: 76px;
+        flex: 0 0 76px;
+    }
+
+    .detail-add-btn {
+        flex: 1 1 auto;
+    }
+
+    .detail-art {
+        border-radius: 96px 96px 18px 18px;
+    }
+
+    .detail-badge {
+        font-size: 0.8rem;
+        padding: 5px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .detail-img,
+    .detail-thumb,
+    .detail-chip,
+    .detail-add-btn,
+    .detail-back-link {
+        transition: none;
+    }
+}

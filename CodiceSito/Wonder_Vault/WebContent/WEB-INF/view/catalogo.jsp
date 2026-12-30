@@ -194,32 +194,7 @@
                     <%-- SCENARIO B: prodotti trovati --%>
                     <c:otherwise>
                         <c:forEach var="prodotto" items="${prodotti}">
-                            <article class="catalogo-card">
-                                <div class="catalogo-card-art">
-                                    <img src="${pageContext.request.contextPath}/${not empty prodotto.immaginePrincipaleUrl ? prodotto.immaginePrincipaleUrl : 'images/default.png'}"
-                                         onerror="this.onerror=null; this.src='${pageContext.request.contextPath}/images/default.png';"
-                                         alt="${prodotto.titolo}"
-                                         class="img-catalogo"
-                                         loading="lazy">
-
-                                    <c:if test="${not empty prodotto.categoria}">
-                                        <span class="catalogo-badge">${prodotto.categoria.nome}</span>
-                                    </c:if>
-                                </div>
-
-                                <p class="catalogo-categoria">${prodotto.categoria.nome}</p>
-                                <h3>${prodotto.titolo}</h3>
-                                <p class="price">${prodotto.prezzo} &#8364;</p>
-
-                                <%-- Form per l'aggiunta sicura in POST alla Servlet dedicata del carrello --%>
-                                <form action="${pageContext.request.contextPath}/AggiungiAlCarrello" method="POST" class="catalogo-add-form">
-                                    <input type="hidden" name="id" value="${prodotto.id}">
-                                    <button type="submit" class="catalogo-add-btn">
-                                        <span aria-hidden="true">✦</span> Aggiungi
-                                    </button>
-                                </form>
-                            </article>
- 
+                            <%@ include file="/WEB-INF/view/frammentoProdotto.jspf" %>
                         </c:forEach>
                     </c:otherwise>
                 </c:choose>
