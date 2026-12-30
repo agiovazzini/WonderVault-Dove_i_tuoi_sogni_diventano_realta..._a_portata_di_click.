@@ -39,8 +39,14 @@
 
         <c:choose>
             <c:when test="${not empty sessionScope.utenteLoggato}">
-                <span class="nav-welcome-user">Ciao, ${sessionScope.utenteLoggato.nome}!</span>
-                <a href="${pageContext.request.contextPath}/area-personale" class="nav-account-btn">👤 Profilo</a>
+                <c:choose>
+                    <c:when test="${sessionScope.ruoloString eq 'cliente'}">
+                        <a href="${pageContext.request.contextPath}/area-personale" class="nav-welcome-user nav-welcome-link">Ciao, ${sessionScope.utenteLoggato.nome}!</a>
+                    </c:when>
+                    <c:otherwise>
+                        <span class="nav-welcome-user">Ciao, ${sessionScope.utenteLoggato.nome}!</span>
+                    </c:otherwise>
+                </c:choose>
 
                 <c:if test="${sessionScope.ruoloString eq 'amministratore'}">
                     <a href="${pageContext.request.contextPath}/admin/dashboard" class="btn-nav-admin">🛠️ Admin</a>
