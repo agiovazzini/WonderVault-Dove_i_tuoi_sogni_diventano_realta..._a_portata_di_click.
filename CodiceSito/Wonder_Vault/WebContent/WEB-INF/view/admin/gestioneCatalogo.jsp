@@ -113,15 +113,15 @@
                             <td class="text-center">${p.giacenza.quantitaDisp}</td>
                             <td class="text-center">
                                 <span class="admin-status-badge ${p.attivo ? 'badge-success' : 'badge-danger'}">
-                                    ${p.attivo ? 'Attivo' : 'Disattivato'}
+                                    ${p.attivo ? 'Attivo' : 'Eliminato'}
                                 </span>
                             </td>
                             <td class="text-center">
                                 <c:if test="${p.attivo}">
-                                    <a href="${pageContext.request.contextPath}/admin/catalogo?azione=disattiva&sku=${p.sku}" class="btn-admin-delete" onclick="return confirm('Disattivare questo prodotto?')">Disattiva</a>
+                                    <a href="${pageContext.request.contextPath}/admin/catalogo?azione=disattiva&sku=${p.sku}" class="btn-admin-delete" onclick="return confirm('Eliminare questo prodotto?')">Elimina</a>
                                 </c:if>
                                 <c:if test="${not p.attivo}">
-                                    <span class="admin-status-badge badge-warning">Già disattivo</span>
+                                    <span class="admin-status-badge badge-warning">Già eliminato</span>
                                 </c:if>
                                 <a href="${pageContext.request.contextPath}/admin/catalogo?azione=modifica&sku=${p.sku}" class="btn-admin-edit">Modifica</a>
                             </td>

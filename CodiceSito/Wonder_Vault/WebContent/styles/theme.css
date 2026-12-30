@@ -2248,7 +2248,8 @@ body.admin-richiesta .admin-container {
     }
 
     .nav-login-btn,
-    .nav-account-btn {
+    .nav-account-btn,
+    .nav-logout-btn {
         padding: 9px 18px;
     }
 }
@@ -2291,7 +2292,8 @@ body.admin-richiesta .admin-container {
     }
 
     .nav-login-btn,
-    .nav-account-btn {
+    .nav-account-btn,
+    .nav-logout-btn {
         padding: 8px 12px;
         font-size: 0.84em;
     }
@@ -2333,7 +2335,8 @@ body.admin-richiesta .admin-container {
     }
 
     .nav-login-btn,
-    .nav-account-btn {
+    .nav-account-btn,
+    .nav-logout-btn {
         padding: 8px 20px;
     }
 }
@@ -2658,7 +2661,8 @@ body.admin-richiesta .admin-container {
     .btn-admin-submit,
     .btn-admin-filter,
     .btn-submit-price,
-    .btn-logout {
+    .btn-logout,
+    .nav-logout-btn {
         transition: none;
     }
 }

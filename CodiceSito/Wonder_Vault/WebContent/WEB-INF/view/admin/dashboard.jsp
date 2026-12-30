@@ -23,7 +23,7 @@
             
             <div class="admin-card">
                 <h3 class="admin-card-title">📦 Gestione Catalogo</h3>
-                <p class="admin-card-text">Inserisci nuovi prodotti, modifica i dettagli degli articoli esistenti o disattivali.</p>
+                <p class="admin-card-text">Inserisci nuovi prodotti, modifica i dettagli degli articoli esistenti o eliminali.</p>
                 <a href="${pageContext.request.contextPath}/admin/catalogo" class="btn-admin-action">Gestisci Prodotti</a>
             </div>
 

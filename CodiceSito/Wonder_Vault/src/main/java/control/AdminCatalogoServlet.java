@@ -48,10 +48,10 @@ public class AdminCatalogoServlet extends HttpServlet {
                 request.setAttribute("prodottoSelezionato", p);
             } else if ("disattiva".equals(azione) && sku != null) {
                 catalogo.disattivaProdotto(sku);
-                session.setAttribute("messaggioCarrello", "Prodotto disattivato.");
+                session.setAttribute("messaggioCarrello", "Prodotto eliminato.");
             }
         } catch (StatoNonValidoException e) {
-            session.setAttribute("erroreCarrello", "Prodotto già disattivato.");
+            session.setAttribute("erroreCarrello", "Prodotto già eliminato.");
         } catch (Exception e) {
             session.setAttribute("erroreCarrello", e.getMessage());
         }

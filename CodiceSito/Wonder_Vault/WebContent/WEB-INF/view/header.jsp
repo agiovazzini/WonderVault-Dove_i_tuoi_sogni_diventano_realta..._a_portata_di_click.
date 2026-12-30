@@ -18,7 +18,6 @@
     <ul class="nav-links">
         <li><a href="${pageContext.request.contextPath}/home" class="${paginaAttiva eq 'home' ? 'active' : ''}">Home</a></li>
         <li><a href="${pageContext.request.contextPath}/catalogo" class="${paginaAttiva eq 'catalogo' ? 'active' : ''}">Catalogo</a></li>
-        <li class="nav-link-cart-text"><a href="${pageContext.request.contextPath}/carrello" class="${paginaAttiva eq 'carrello' ? 'active' : ''}">Carrello</a></li>
     </ul>
 
     <div class="search-container">
@@ -46,6 +45,7 @@
                 <c:if test="${sessionScope.ruoloString eq 'amministratore'}">
                     <a href="${pageContext.request.contextPath}/admin/dashboard" class="btn-nav-admin">🛠️ Admin</a>
                 </c:if>
+                <a href="${pageContext.request.contextPath}/logout" class="nav-logout-btn">Log-out</a>
             </c:when>
             <c:otherwise>
                 <a href="${pageContext.request.contextPath}/login" class="nav-login-btn">Accedi</a>
